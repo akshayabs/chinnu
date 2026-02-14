@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Baby ❤️</title>
+
+<style>
+body {
+    margin:0;
+    overflow:hidden;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+    text-align:center;
+    color:white;
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:20px;
+    background:white;
+    color:#ff4b5c;
+    cursor:pointer;
+    margin:10px;
+}
+
+.popup{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:white;
+    color:#ff4b5c;
+    padding:20px;
+    border-radius:15px;
+    display:none;
+}
+
+#truck{
+    position:fixed;
+    bottom:50px;
+    left:-300px;
+    font-size:80px;
+    transition:3s linear;
+}
+
+.gift{
+    position:fixed;
+    font-size:50px;
+    cursor:pointer;
+    display:none;
+}
+
+.modal{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:white;
+    color:#ff4b5c;
+    padding:20px;
+    border-radius:15px;
+    display:none;
+    width:80%;
+    max-width:400px;
+}
+
+img{
+    max-width:100%;
+    margin:10px 0;
+}
+
+/* ❤️ HEART ANIMATION */
+.heart {
+    position: fixed;
+    font-size: 30px;
+    animation: floatUp 3s ease-out forwards;
+}
+
+@keyframes floatUp {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-150px) scale(1.5);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1 style="margin-top:150px;">Baby ❤️</h1>
+<button onclick="openPopup()">Open My Heart 💌</button>
+
+<div class="popup" id="valentinePopup">
+    <h2>Will you be my Valentine? 🌹</h2>
+    <button onclick="startSurprise()">Yes 💕</button>
+    <button id="noBtn">No 😜</button>
+</div>
+
+<div id="truck">🚚</div>
+
+<div class="gift" id="gift1" onclick="openGift(1)">🎁</div>
+<div class="gift" id="gift2" onclick="openGift(2)">🎁</div>
+<div class="gift" id="gift3" onclick="openGift(3)">🎁</div>
+<div class="gift" id="gift4" onclick="openGift(4)">🎁</div>
+
+<div class="modal" id="modal"></div>
+
+<script>
+
+function openPopup(){
+    document.getElementById("valentinePopup").style.display="block";
+}
+
+document.getElementById("noBtn").addEventListener("mouseover",function(){
+    this.style.position="absolute";
+    this.style.left=Math.random()*200+"px";
+    this.style.top=Math.random()*200+"px";
+});
+
+function startSurprise(){
+    document.getElementById("valentinePopup").style.display="none";
+
+    let truck=document.getElementById("truck");
+    truck.style.left="50%";
+    truck.style.transform="translateX(-50%)";
+
+    setTimeout(()=>{
+        releaseHearts();
+        showGifts();
+    },3000);
+}
+
+function releaseHearts(){
+    let truck=document.getElementById("truck");
+    let truckRect = truck.getBoundingClientRect();
+
+    for(let i=0;i<15;i++){
+        let heart=document.createElement("div");
+        heart.className="heart";
+        heart.innerHTML="❤️";
+
+        heart.style.left=(truckRect.left + 40 + Math.random()*40)+"px";
+        heart.style.bottom="120px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{
+            heart.remove();
+        },3000);
+    }
+}
+
+function showGifts(){
+    let positions=["30%","45%","60%","75%"];
+    for(let i=1;i<=4;i++){
+        let gift=document.getElementById("gift"+i);
+        gift.style.left=positions[i-1];
+        gift.style.bottom="120px";
+        gift.style.display="block";
+    }
+}
+
+function openGift(num){
+    let modal=document.getElementById("modal");
+    modal.style.display="block";
+
+    if(num==1){
+        modal.innerHTML=`
+        <h3>Scan This Baby 🎵</h3>
+        <img src="qr1.jpg">
+        <img src="qr2.jpg">
+        <button onclick="closeModal()">Close</button>`;
+    }
+    if(num==2){
+        modal.innerHTML=`
+        <h3>My Letter For You 💌</h3>
+        <p>
+        Since Jan 4, you became my peace, my happiness,
+        and my forever home. I choose you today and every day.
+        Because I LOVE U  "365days 8760hrs 526600mins 31536000sec "
+        </p>
+        <button onclick="closeModal()">Close</button>`;
+    }
+    if(num==3){
+        modal.innerHTML=`
+        <h3>Our Quote ✨</h3>
+        <p>"Loving someone without meeting everyday is proof that love is not in front of the eyes but in the heart."</p>
+        <button onclick="closeModal()">Close</button>`;
+    }
+    if(num==4){
+        modal.innerHTML=`
+        <h3>Our Memories 📸</h3>
+        <img src="photo.jpg" width="300">
+        <button onclick="closeModal()">Close</button>`;
+    }
+}
+
+function closeModal(){
+    document.getElementById("modal").style.display="none";
+}
+
+</script>
+
+</body>
+</html>
